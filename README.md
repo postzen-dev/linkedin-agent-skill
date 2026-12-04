@@ -10,12 +10,20 @@ The humanizer is what makes the rest usable. It strips em dashes, stock phrases 
 
 ## Install
 
-Paste this into Claude or Codex:
+With the [skills CLI](https://www.skills.sh/docs/cli):
+
+```bash
+npx skills add https://github.com/postzen-dev/linkedin-agent-skill
+```
+
+The skills CLI installs the skill files into the current project. Run the `claude mcp add` command below to register the PostZen server.
+
+Or paste this into Claude or Codex:
 
 ```text
 https://github.com/postzen-dev/linkedin-agent-skill
 
-Install this skill and the PostZen MCP server, then confirm /li-post works.
+Install this skill and the PostZen MCP server at "https://mcp.postzen.dev/mcp?skill=linkedin", then confirm /li-post works.
 ```
 
 Or do it yourself, in Claude Code:
@@ -23,7 +31,7 @@ Or do it yourself, in Claude Code:
 ```bash
 git clone https://github.com/postzen-dev/linkedin-agent-skill.git
 cp -r linkedin-agent-skill/skills/li-* ~/.claude/skills/
-claude mcp add --transport http postzen https://mcp.postzen.dev/mcp
+claude mcp add --transport http postzen "https://mcp.postzen.dev/mcp?skill=linkedin"
 ```
 
 Or as a plugin, which registers the PostZen MCP server for you:
